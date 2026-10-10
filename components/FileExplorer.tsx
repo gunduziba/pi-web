@@ -2,6 +2,7 @@
 
 import { forwardRef, useState, useCallback, useEffect, useImperativeHandle, useMemo, useRef } from "react";
 import { getFileIcon, FolderIcon } from "./FileIcons";
+import { OpenInIdeButton } from "./OpenInIdeButton";
 import { DismissButton } from "./DismissButton";
 import {
   encodeFilePathForApi,
@@ -64,6 +65,7 @@ interface Props {
 
 export interface FileExplorerHandle {
   openUploadPicker: () => void;
+  collapseAll?: () => void;
 }
 
 type UploadPhase = "idle" | "checking" | "uploading";
@@ -454,6 +456,25 @@ export function TreeNode({
             <MentionIcon />
             {t("files.mention")}
           </button>
+        )}
+        {hovered && !node.isDir && (
+          <div
+            style={{
+              position: "absolute",
+              right: 28,
+              top: "50%",
+              transform: "translateY(-50%)",
+              display: "flex",
+              alignItems: "center",
+            }}
+          >
+            <OpenInIdeButton
+              filePath={node.fullPath}
+              cwd={cwd}
+              size="sm"
+              iconSize={12}
+            />
+          </div>
         )}
         {hovered && !node.isDir && (
           <a
@@ -921,7 +942,12 @@ export const FileExplorer = forwardRef<FileExplorerHandle, Props>(function FileE
     openUploadPicker() {
       if (!uploadBusy) uploadInputRef.current?.click();
     },
-  }), [uploadBusy]);
+    collapseAll() {
+      const empty = new Set<string>();
+      setExpandedPaths(empty);
+      expandedPathsByCwd.save(cwd, empty);
+    },
+  }), [cwd, uploadBusy]);
 
   useEffect(() => {
     onUploadBusyChange?.(uploadBusy);

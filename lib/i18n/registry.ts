@@ -1,9 +1,17 @@
 import { enLocale } from "./messages/en";
 import { zhCNLocale } from "./messages/zh-CN";
 import { zhTWLocale } from "./messages/zh-TW";
+import { customMessages } from "./custom-messages";
 import type { Locale, LocalePlugin } from "./types";
 
-const localePlugins: LocalePlugin[] = [enLocale, zhCNLocale, zhTWLocale];
+const baseLocalePlugins: LocalePlugin[] = [enLocale, zhCNLocale, zhTWLocale];
+const localePlugins: LocalePlugin[] = baseLocalePlugins.map((plugin) => ({
+  ...plugin,
+  messages: {
+    ...plugin.messages,
+    ...(customMessages[plugin.id] ?? {}),
+  },
+}));
 
 /**
  * 根据标识获取已注册的语言包。

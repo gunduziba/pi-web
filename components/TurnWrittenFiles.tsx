@@ -4,6 +4,7 @@ import { useI18n } from "@/hooks/useI18n";
 import { getFileName } from "@/lib/file-paths";
 import type { WrittenFile } from "@/lib/turn-written-files";
 import { getFileIcon } from "./FileIcons";
+import { OpenInIdeButton } from "./OpenInIdeButton";
 
 /**
  * Lists the files a turn actually wrote, as buttons that open each one in the
@@ -22,29 +23,50 @@ export function TurnWrittenFiles({ files, onOpenFile }: {
       {files.map(({ filePath }) => {
         const name = getFileName(filePath);
         return (
-          <button
+          <div
             key={filePath}
-            type="button"
-            title={filePath}
-            aria-label={t("chat.openWrittenFile", { name })}
-            onClick={() => onOpenFile?.(filePath)}
             style={{
               display: "inline-flex",
               alignItems: "center",
-              gap: 4,
-              padding: "2px 8px",
-              fontSize: 12,
-              fontFamily: "var(--font-mono)",
-              color: "var(--text)",
               background: "var(--bg-subtle)",
               border: "1px solid var(--border)",
               borderRadius: 6,
-              cursor: "pointer",
+              overflow: "hidden",
             }}
           >
-            {getFileIcon(name, 12)}
-            <span>{name}</span>
-          </button>
+            <button
+              type="button"
+              title={filePath}
+              aria-label={t("chat.openWrittenFile", { name })}
+              onClick={() => onOpenFile?.(filePath)}
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 4,
+                padding: "2px 6px 2px 8px",
+                fontSize: 12,
+                fontFamily: "var(--font-mono)",
+                color: "var(--text)",
+                background: "transparent",
+                border: "none",
+                cursor: "pointer",
+              }}
+            >
+              {getFileIcon(name, 12)}
+              <span>{name}</span>
+            </button>
+            <OpenInIdeButton
+              filePath={filePath}
+              style={{
+                borderRadius: 0,
+                border: "none",
+                borderLeft: "1px solid var(--border)",
+                height: 22,
+                padding: "0 5px",
+                background: "transparent",
+              }}
+            />
+          </div>
         );
       })}
     </div>

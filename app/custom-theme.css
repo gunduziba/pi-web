@@ -1,0 +1,331 @@
+@import "./dsh-themes.css";
+
+/* ==========================================================================
+   Pi Web - Custom Decoupled Theme & Typography (Maple Mono + Pi Visual)
+   ========================================================================== */
+
+:root {
+  --font-ui-default: "Maple Mono NF CN", "Maple Mono", "JetBrains Mono", Menlo, Monaco, Consolas, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono-default: "Maple Mono NF CN", "Maple Mono", "JetBrains Mono", var(--font-noto-mono), 'Fira Code', 'Consolas', ui-monospace, 'PingFang SC', 'Microsoft YaHei', monospace;
+  --font-ui: var(--font-ui-default);
+  --font-mono: var(--font-mono-default);
+  --chat-content-max-width: 1280px;
+  --chat-content-font-size: 13.5px;
+  --code-bg: #f8fafc;
+  --tool-title-color: #2c635e;
+}
+
+html, body {
+  font-family: var(--font-ui);
+  font-size: 13.5px;
+}
+
+html.dark,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #181825;
+  --bg-panel: #1e1e2e;
+  --bg-hover: #313244;
+  --bg-selected: #45475a;
+  --border: #313244;
+  --text: #cdd6f4;
+  --text-muted: #a6adc8;
+  --text-dim: #6c7086;
+  --accent: #89b4fa;
+  --accent-hover: #b4befe;
+  --accent-contrast: #182234;
+  --user-bg: #1e1e2e;
+  --assistant-bg: #181825;
+  --tool-bg: #181825;
+  --bg-subtle: rgba(255,255,255,0.04);
+  --code-bg: #14141e;
+  --tool-title-color: #8abeb7;
+}
+
+/* ── Markdown & Pi Visual Styling ── */
+.markdown-body {
+  font-family: "Maple Mono NF CN", "Maple Mono", "JetBrains Mono", Menlo, Monaco, Consolas, monospace;
+  font-size: calc(13.5px + var(--chat-font-size-offset, 0px));
+  line-height: 1.65;
+  color: var(--text);
+  word-break: break-word;
+}
+
+.markdown-body h1, .markdown-body h2, .markdown-body h3,
+.markdown-body h4, .markdown-body h5, .markdown-body h6 {
+  font-family: inherit;
+  font-weight: 600;
+  margin: 12px 0 6px;
+  color: #b48a28;
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+
+html.dark .markdown-body h1,
+html.dark .markdown-body h2,
+html.dark .markdown-body h3,
+html.dark .markdown-body h4,
+html.dark .markdown-body h5,
+html.dark .markdown-body h6 {
+  color: #f0c674;
+}
+
+.markdown-body h1 { font-size: 1.2em; }
+.markdown-body h2 { font-size: 1.1em; }
+.markdown-body h3 { font-size: 1.0em; }
+
+.markdown-body h1::before {
+  content: "# ";
+  color: inherit;
+  opacity: 0.6;
+}
+.markdown-body h2::before {
+  content: "## ";
+  color: inherit;
+  opacity: 0.6;
+}
+.markdown-body h3::before {
+  content: "### ";
+  color: inherit;
+  opacity: 0.6;
+}
+.markdown-body h4::before {
+  content: "#### ";
+  color: inherit;
+  opacity: 0.6;
+}
+
+.markdown-body .markdown-inline-code {
+  background: rgba(44, 99, 94, 0.08);
+  border-radius: 4px;
+  padding: 1.5px 6px;
+  color: #2c635e;
+  font-family: var(--font-mono);
+  font-size: 0.92em;
+  font-weight: 500;
+  box-shadow: inset 0 0 0 1px rgba(44, 99, 94, 0.22);
+}
+
+html.dark .markdown-body .markdown-inline-code {
+  color: #8abeb7;
+  background: rgba(138, 190, 183, 0.12);
+  box-shadow: inset 0 0 0 1px rgba(138, 190, 183, 0.25);
+}
+
+html.dark .markdown-code-block {
+  background: var(--code-bg);
+  border-color: rgba(255, 255, 255, 0.08);
+}
+html.dark .markdown-code-header {
+  background: var(--code-header-bg);
+  border-bottom-color: rgba(255, 255, 255, 0.08);
+}
+html.dark .markdown-code-lang {
+  color: #f0c674;
+}
+
+/* Process details sticky toggle button */
+.process-details-float-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  margin-top: 4px;
+  padding: 0 8px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--bg-hover);
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 500;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  transition: background 0.15s, border-color 0.15s, color 0.15s, box-shadow 0.15s, transform 0.1s;
+}
+
+.process-details-float-btn:hover {
+  background: var(--bg-panel);
+  border-color: var(--accent);
+  color: var(--text);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+}
+
+.process-details-float-btn.is-expanded {
+  background: var(--bg-panel);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: var(--text);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+}
+
+.process-details-float-btn.is-expanded:hover {
+  border-color: var(--accent);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.22);
+}
+
+.process-details-float-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+/* ==========================================================================
+   Theme Palette Selector (DSH Themes Grid)
+   ========================================================================== */
+
+.settings-palette-container {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.settings-palette-filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+}
+
+.settings-palette-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+  height: 28px;
+  padding: 0 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  color: var(--text);
+  font-size: 11.5px;
+}
+
+.settings-palette-search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-size: 11.5px;
+  outline: none;
+}
+
+.settings-palette-search-clear {
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: var(--text-muted);
+  padding: 0;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.settings-palette-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 7px;
+  width: 100%;
+  max-height: 270px;
+  overflow-y: auto;
+  padding: 2px 2px 6px 2px;
+}
+
+.settings-palette-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.12s, background 0.12s, transform 0.1s;
+}
+
+.settings-palette-card:hover {
+  background: var(--bg-hover);
+  border-color: var(--text-dim);
+}
+
+.settings-palette-card.is-selected {
+  background: var(--bg-selected);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent);
+}
+
+.settings-palette-swatch-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.settings-palette-swatch-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  flex-shrink: 0;
+  background-color: var(--swatch-color, transparent);
+}
+
+html.dark .settings-palette-swatch-dot {
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.settings-palette-card-content {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 2px;
+}
+
+.settings-palette-card-title {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  min-width: 0;
+}
+
+.settings-palette-name-zh {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.settings-palette-name-en {
+  font-size: 10.5px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.settings-palette-desc {
+  font-size: 10.5px;
+  color: var(--text-dim);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  line-height: 1.3;
+}
+
+.settings-palette-check {
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #ffffff;
+}
