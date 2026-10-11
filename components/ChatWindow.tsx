@@ -196,37 +196,89 @@ function ProcessDetailsGroup({ messageCount, toolCallCount, defaultExpanded = fa
   if (toolCallCount > 0) parts.push(`${toolCallCount} ${t(toolCallCount === 1 ? "chat.toolCall" : "chat.toolCalls")}`);
 
   return (
-    <div style={{ marginBottom: 14 }}>
-      <button
-        type="button"
-        aria-expanded={expanded || reveal}
-        onClick={() => setExpanded((v) => !v)}
-        style={{
-          display: "flex",
-          alignItems: "center",
-          gap: 8,
-          width: "auto",
-          minHeight: 24,
-          padding: "2px 0",
-          border: "none",
-          background: "transparent",
-          color: "var(--text-muted)",
-          cursor: "pointer",
-          fontSize: 12,
-          textAlign: "left",
-        }}
-        title={expanded ? t("chat.collapseProcess") : t("chat.expandProcess")}
-      >
-        <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, transform: expanded ? "rotate(90deg)" : "none", transition: "transform 0.15s" }}>
-          <polyline points="4 2.5 7.5 6 4 9.5" />
-        </svg>
-        <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
-          {parts.join(" · ")}
-        </span>
-      </button>
+    <div
+      style={{
+        position: "relative",
+        marginBottom: 14,
+        padding: "8px 12px",
+        borderRadius: 8,
+        border: "1px solid var(--border)",
+        background: "var(--bg-card, rgba(255, 255, 255, 0.02))",
+      }}
+    >
+      <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: 8, minHeight: 24 }}>
+        <button
+          type="button"
+          aria-expanded={expanded || reveal}
+          onClick={() => setExpanded((v) => !v)}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 8,
+            width: "auto",
+            minHeight: 24,
+            padding: "2px 0",
+            border: "none",
+            background: "transparent",
+            color: "var(--text-muted)",
+            cursor: "pointer",
+            fontSize: 12,
+            textAlign: "left",
+          }}
+          title={expanded ? t("chat.collapseProcess") : t("chat.expandProcess")}
+        >
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0, transform: (expanded || reveal) ? "rotate(90deg)" : "none", transition: "transform 0.15s" }}>
+            <polyline points="4 2.5 7.5 6 4 9.5" />
+          </svg>
+          <span style={{ minWidth: 0, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
+            {parts.join(" · ")}
+          </span>
+        </button>
+
+        {/* 顶部常驻折叠/展开操作按钮 */}
+        <button
+          type="button"
+          className={`process-details-float-btn ${(expanded || reveal) ? "is-expanded" : ""}`}
+          onClick={() => setExpanded((v) => !v)}
+          title={(expanded || reveal) ? t("chat.collapseProcess") : t("chat.expandProcess")}
+          style={{ margin: 0 }}
+        >
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" style={{ transform: (expanded || reveal) ? "rotate(180deg)" : "none", transition: "transform 0.15s" }}>
+            <polyline points="2.5 4 6 7.5 9.5 4" />
+          </svg>
+          <span>{(expanded || reveal) ? t("chat.collapseProcess") : t("chat.expandProcess")}</span>
+        </button>
+      </div>
+
       {(expanded || reveal) && (
-        <div style={{ marginTop: 8 }}>
+        <div style={{ marginTop: 10 }}>
           {children}
+
+          {/* 展开后底部粘性浮动收起按钮：无论长日志滚动到哪里，用户都可随时一键收起 */}
+          <div
+            style={{
+              position: "sticky",
+              bottom: 12,
+              display: "flex",
+              justifyContent: "flex-end",
+              marginTop: 10,
+              pointerEvents: "none",
+              zIndex: 10,
+            }}
+          >
+            <button
+              type="button"
+              className="process-details-float-btn is-expanded"
+              onClick={() => setExpanded(false)}
+              title={t("chat.collapseProcess")}
+              style={{ pointerEvents: "auto" }}
+            >
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+                <polyline points="2.5 7.5 6 4 9.5 7.5" />
+              </svg>
+              <span>{t("chat.collapseProcess")}</span>
+            </button>
+          </div>
         </div>
       )}
     </div>
