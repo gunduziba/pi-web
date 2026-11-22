@@ -1,6 +1,5 @@
 import { execFile } from "node:child_process";
 import fs from "node:fs";
-import path from "node:path";
 
 /** 默认的 macOS IntelliJ IDEA 候选安装路径 */
 const MACOS_IDEA_BINARIES = [
