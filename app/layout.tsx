@@ -8,6 +8,9 @@ import "./settings.css";
 import "./sidebar.css";
 import "./sidebar-menu.css";
 import "./custom-theme.css";
+import "./debug-panel.css";
+import "./system-panels.css";
+import "./session-info.css";
 
 const notoSansMono = Noto_Sans_Mono({
   subsets: ["latin", "cyrillic"],
