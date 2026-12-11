@@ -1,11 +1,11 @@
 {
-  "name": "@agegr/pi-web",
+  "name": "@gunduziba/pi-web",
   "version": "0.22.0",
   "description": "Web UI for the pi coding agent",
   "homepage": "https://github.com/agegr/pi-web#readme",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/agegr/pi-web.git"
+    "url": "git+https://github.com/gunduziba/pi-web.git"
   },
   "bugs": {
     "url": "https://github.com/agegr/pi-web/issues"
@@ -99,5 +99,6 @@
     "remark-math": "^6.0.0",
     "tailwindcss": "^4.2.2",
     "typescript": "^5"
-  }
+  },
+  "publishConfig": {}
 }

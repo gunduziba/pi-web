@@ -1,0 +1,38 @@
+name: Build & Release
+
+# 推 v*-g* 形式的 tag(如 v0.22.0-g1)→ CI 构建 → npm pack 产物挂到 GitHub Release
+# 本地免编译安装:npm i -g <release 里 tarball 的 URL>
+on:
+  push:
+    tags:
+      - 'v*-g*'
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build
+        run: npm run build
+
+      - name: Pack tarball
+        run: npm pack
+
+      - name: Upload to GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          files: gunduziba-pi-web-*.tgz
+          tag_name: ${{ github.ref_name }}
+          generate_release_notes: true
