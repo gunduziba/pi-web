@@ -42,4 +42,17 @@ export const customMessages: Record<string, Record<string, string>> = {
     "session.tokenSpeed": "生成速度",
     "session.contextPercent": "上下文使用率",
   },
+  ru: {
+    "settings.themePalette": "Theme Palette",
+    "settings.themePaletteDescription": "Choose a color scheme inspired by DSH and classic IDE themes",
+    "settings.themeSearchPlaceholder": "Search themes by name or tag...",
+    "files.openInIde": "Open in IntelliJ IDEA",
+    "files.openInIdeSuccess": "Opened in IDEA",
+    "files.openInIdeFailed": "Failed to open in IDEA",
+    "sidebar.collapseAll": "Collapse All",
+    "files.explorer": "Files",
+    "session.cacheHitRate": "Cache Hit Rate",
+    "session.tokenSpeed": "Token Speed",
+    "session.contextPercent": "Context Used",
+  ,
 };

@@ -2,10 +2,11 @@ import { enLocale } from "./messages/en";
 import { zhCNLocale } from "./messages/zh-CN";
 import { zhTWLocale } from "./messages/zh-TW";
 import { koLocale } from "./messages/ko";
+import { ruLocale } from "./messages/ru";
 import { customMessages } from "./custom-messages";
 import type { Locale, LocalePlugin } from "./types";
 
-const baseLocalePlugins: LocalePlugin[] = [enLocale, zhCNLocale, zhTWLocale, koLocale];
+const baseLocalePlugins: LocalePlugin[] = [enLocale, zhCNLocale, zhTWLocale, koLocale, ruLocale];
 const localePlugins: LocalePlugin[] = baseLocalePlugins.map((plugin) => ({
   ...plugin,
   messages: {
@@ -46,6 +47,7 @@ export function resolveBrowserLocale(languages: readonly string[]): Locale {
       || normalized === "zh-hant" || normalized.startsWith("zh-hant-")) return "zh-TW";
     if (normalized.startsWith("zh-")) return "zh-CN";
     if (normalized === "ko" || normalized.startsWith("ko-")) return "ko";
+    if (normalized === "ru" || normalized.startsWith("ru-")) return "ru";
   }
   return "en";
 }
