@@ -1893,5 +1893,11 @@ export const ruLocale: LocalePlugin = {
     "i18n.taskFinished": "Задача завершена.",
     "i18n.attentionNeeded": "Pi требует вашего внимания",
     "i18n.extensionInputNeeded": "Расширение ждёт вашего ответа.",
+    "settings.themePalette": "Theme Palette",
+    "settings.themePaletteDescription": "Choose a color scheme inspired by DSH and classic IDE themes",
+    "settings.themeSearchPlaceholder": "Search themes by name or tag...",
+    "files.openInIde": "Open in IntelliJ IDEA",
+    "files.openInIdeSuccess": "Opened in IDEA",
+    "files.openInIdeFailed": "Failed to open in IDEA",
   },
 };
