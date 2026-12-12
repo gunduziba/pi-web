@@ -54,5 +54,5 @@ export const customMessages: Record<string, Record<string, string>> = {
     "session.cacheHitRate": "Cache Hit Rate",
     "session.tokenSpeed": "Token Speed",
     "session.contextPercent": "Context Used",
-  ,
+  },
 };
